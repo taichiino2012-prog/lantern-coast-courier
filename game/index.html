@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Coast Courier — a tiny flight game</title>
+<meta name="description" content="Fly a little courier plane over a lantern-lit island coast: thread the rings, drop the cargo, and land before the fuel runs dry.">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0b1d33; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  #wrap { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  #fallback {
+    position: fixed; inset: 0; display: none; place-items: center; color: #eaf4ff;
+    background: linear-gradient(#12365e, #0b1d33); text-align: center; padding: 24px;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<div id="fallback"><p>Lantern Coast Courier needs a desktop browser with canvas and JavaScript enabled.<br>
+Controls: arrow keys or WASD to fly, Shift / Ctrl for throttle, Space to drop cargo, C for camera.</p></div>
+<script>
+  window.addEventListener('error', function () {
+    if (!window.__lanternBooted) document.getElementById('fallback').style.display = 'grid';
+  });
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
